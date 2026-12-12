@@ -35,9 +35,12 @@ def fetch_views(ids):
 def main():
     cat = json.load(open(P / "catalog_tagged.json", encoding="utf-8"))
     views = fetch_views([c["regId"] for c in cat] + [c["shortId"] for c in cat])
+    # Instagram Reel views, pushed here each morning by the Mac (export_reel_views.py)
+    rv = json.load(open(P / "reel_views.json", encoding="utf-8")) if (P / "reel_views.json").exists() else {}
     for c in cat:
         c["regViews"] = views.get(c["regId"]) if c["regId"] else None
         c["shortViews"] = views.get(c["shortId"]) if c["shortId"] else None
+        c["reelViews"] = rv.get(c["regId"] or "", rv.get(c["shortId"] or ""))
     cat.sort(key=lambda c: (c["regViews"] or 0), reverse=True)
     json.dump(cat, open(P / "catalog_tagged.json", "w", encoding="utf-8"), ensure_ascii=False)
     tpl = (P / "catalog_template.html").read_text(encoding="utf-8")

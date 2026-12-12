@@ -70,7 +70,7 @@
 const CATALOG = __CATALOG__;
 const DECS=["1930s","1950s","1970s","1980s","1990s","2000s","2010s","2020s"];
 const nf=n=>n==null?"":n.toLocaleString();
-const tv=c=>(c.regViews||0)+(c.shortViews||0);
+const tv=c=>(c.regViews||0)+(c.shortViews||0)+(c.reelViews||0);
 const NAMECOLORS=["blue","pink","gold","mint","purple"];
 // stable per-song color: rotate the 5 colors in chronological (recorded) order → uniform distribution
 const SONGCOLOR={};
