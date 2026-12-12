@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: "0 12 * * *"   # 12:00 UTC ~ 8am ET (GitHub cron is UTC, no DST)
   workflow_dispatch: {}     # allow manual runs
+  push:
+    paths: ["reel_views.json"]   # the Mac pushes fresh Instagram Reel views each morning
 
 permissions:
   contents: write
