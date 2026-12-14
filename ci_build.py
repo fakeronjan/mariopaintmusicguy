@@ -11,6 +11,9 @@ import sys
 import urllib.parse
 import urllib.request
 from pathlib import Path
+import hashlib
+
+import song_pages   # stdlib only; deploy_site.sh keeps it in sync
 
 P = Path(__file__).resolve().parent
 KEY = os.environ.get("YOUTUBE_API_KEY")
@@ -19,6 +22,7 @@ if not KEY:
 
 
 LIKES = {}   # YouTube like counts, filled by fetch_views from the same statistics call
+BLURB = {}   # 12/14/2026: write-up above "~~~" in each description, for the song pages
 
 
 def fetch_views(ids):
@@ -26,13 +30,14 @@ def fetch_views(ids):
     out = {}
     for i in range(0, len(ids), 50):
         url = "https://www.googleapis.com/youtube/v3/videos?" + urllib.parse.urlencode(
-            {"part": "statistics", "id": ",".join(ids[i:i + 50]), "key": KEY})
+            {"part": "statistics,snippet", "id": ",".join(ids[i:i + 50]), "key": KEY})
         with urllib.request.urlopen(url) as r:
             data = json.load(r)
         for it in data.get("items", []):
             s = it.get("statistics", {})
             out[it["id"]] = int(s["viewCount"]) if "viewCount" in s else 0
             LIKES[it["id"]] = int(s["likeCount"]) if "likeCount" in s else None   # 12/14/2026
+            BLURB[it["id"]] = it.get("snippet", {}).get("description", "").split("~~~")[0].strip()
     return out
 
 
@@ -51,12 +56,19 @@ def main():
         c["shortLikes"] = LIKES.get(c["shortId"]) if c["shortId"] else None
         c["igUrl"] = rk.get(c["regId"] or "", {}).get("ig", "")
         c["fbUrl"] = rk.get(c["regId"] or "", {}).get("fb", "")
+        for f in ("igViews", "igLikes", "fbViews", "fbLikes"):
+            c[f] = rk.get(c["regId"] or "", {}).get(f)
+        if c["regId"] in BLURB:
+            c["blurb"] = BLURB[c["regId"]]
         c["reelLikes"] = rl.get(c["regId"] or "", rl.get(c["shortId"] or ""))
     cat.sort(key=lambda c: (c["regViews"] or 0), reverse=True)
     json.dump(cat, open(P / "catalog_tagged.json", "w", encoding="utf-8"), ensure_ascii=False)
     tpl = (P / "catalog_template.html").read_text(encoding="utf-8")
+    song_pages.assign_slugs(cat)   # 12/14/2026: cards link to songs/<slug>.html
     (P / "index.html").write_text(
         tpl.replace("__CATALOG__", json.dumps(cat, ensure_ascii=False)), encoding="utf-8")
+    # cache-buster from style.css's content, so the song pages pick up CSS changes
+    song_pages.build(cat, tpl, P, hashlib.sha1((P / "style.css").read_bytes()).hexdigest()[:10])
     print(f"✓ refreshed {len(cat)} songs")
 
 

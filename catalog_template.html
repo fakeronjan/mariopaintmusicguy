@@ -81,6 +81,13 @@ CATALOG.slice().sort((a,b)=>(a.recorded||"").localeCompare(b.recorded||"")||(a.p
 const fmtD=s=>{if(!s)return"";const[y,m,d]=s.split("-");return `${+m}/${+d}/${y}`;};
 
 let q="", sort="new", fColl=new Set(), fFran=new Set(), fGenre=new Set(), fDec=new Set(), genreOpen=false, franOpen=false;
+// 12/14/2026: ?genre=Film+Score etc. (song-page tags link here); repeatable, same as clicking the chips
+const FPARAM={collection:fColl,franchise:fFran,genre:fGenre,decade:fDec};
+{const u=new URLSearchParams(location.search);for(const k in FPARAM)u.getAll(k).forEach(v=>FPARAM[k].add(v));}
+function syncURL(){
+  const u=new URLSearchParams();for(const k in FPARAM)FPARAM[k].forEach(v=>u.append(k,v));
+  const s=u.toString();history.replaceState(null,"",location.pathname+(s?"?"+s:""));
+}
 const GENRE_LIMIT=8, FRAN_LIMIT=6;
 
 function counts(key){const m={};CATALOG.forEach(c=>(key(c)||[]).forEach(v=>m[v]=(m[v]||0)+1));return m;}
@@ -142,9 +149,11 @@ function links(c){  // 12/14/2026: YouTube (featured) + Short / Instagram / Face
   return `<div class="links"><a class="yt" href="https://www.youtube.com/watch?v=${c.regId}" target="_blank" rel="noopener" title="Open on YouTube" aria-label="Open on YouTube"><svg viewBox="0 0 28 20" width="30" height="22" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#ff0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><span>&#8599;</span></a>`+
     ["short","ig","fb"].map(k=>u[k]?`<a href="${u[k]}" target="_blank" rel="noopener" title="${ILBL[k]}" aria-label="${ILBL[k]}">${ICON[k]}</a>`:`<span class="off${k==="short"?" sh":""}" title="Not posted yet" aria-label="${ILBL[k]}, not posted yet">${ICON[k]}</span>`).join("")+`</div>`;
 }
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 function card(c){
-  const by=c.artist?`by ${c.artist}`:(c.source?`from ${c.source}`:"");
-  const genrePills=c.genres.slice(0,3).map(g=>`<span class="pill">${g}</span>`).join("");
+  // 12/14/2026: fixed rows so every card is the same height; details live on the song page
+  const name=c.name||c.song, a=c.artist||"", s=c.source||"";
+  const by=[a, s.toLowerCase()!==a.toLowerCase()?s:""].filter(Boolean).join(" \u00b7 ");
   return `<article class="card">
     <div class="thumb" data-id="${c.regId}">
       <img loading="lazy" src="https://i.ytimg.com/vi/${c.regId}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${c.regId}/hqdefault.jpg'" alt="">
@@ -152,9 +161,8 @@ function card(c){
       <div class="play"><span>&#9654;</span></div>
     </div>
     <div class="cbody">
-      <div class="ctitle nc-${SONGCOLOR[c.regId]}">${c.song}</div>
-      <div class="cby"><span class="by">${by}${c.artist&&c.source&&c.source.toLowerCase()!==c.artist.toLowerCase()?` &middot; ${c.source}`:""}</span></div>
-      <div class="cmeta">${c.decade?`<span class="pill">${c.decade}</span>`:""}${genrePills}</div>
+      <a class="ctitle one nc-${SONGCOLOR[c.regId]}" href="songs/${c.slug}.html" title="${esc(c.song)}">${esc(name)}</a>
+      <div class="cby one"${by?` title="${esc(by)}"`:""}>${esc(by)}</div>
       <div class="cdates">
         <div class="cdstack">${c.recorded?`<span>Recorded ${fmtD(c.recorded)}</span>`:""}${c.published?`<span>Published ${fmtD(c.published)}</span>`:""}</div>
         ${links(c)}
@@ -173,6 +181,7 @@ function render(){
   document.getElementById("count").textContent=`Showing ${list.length} of ${CATALOG.length} tracks${nf2?` (${nf2} filter${nf2>1?"s":""})`:""}${q?` for “${q}”`:""}`;
   document.getElementById("fcount").textContent=nf2?` (${nf2})`:"";
   renderFacets();
+  syncURL();
 }
 document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render();});
 document.getElementById("sort").addEventListener("change",e=>{sort=e.target.value;render();});

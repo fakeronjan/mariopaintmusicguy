@@ -198,3 +198,38 @@ footer{border-top:2px solid var(--border);padding:20px 0 34px;color:var(--sub);f
   .theme-toggle{width:32px;height:32px}
 }
 #fcount:empty{display:none}
+
+/* 12/14/2026: one-line card rows, so every card is the same height */
+.ctitle.one{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+.ctitle.one:hover{text-decoration:underline}
+.cby.one{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.5em}
+.card .cbody{display:flex;flex-direction:column}
+.card .cdates{margin-top:auto;padding-top:10px}
+
+/* 12/14/2026: song pages (song_pages.py) */
+.song{padding-top:18px;padding-bottom:48px}
+.song .back{display:inline-block;color:var(--sub);font-weight:700;font-size:14px;text-decoration:none;margin-bottom:12px}
+.song .back:hover{color:var(--text)}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"title title" "player side" "stats stats";gap:18px 28px;align-items:start}
+.sgrid .st{grid-area:title}.sgrid .pl{grid-area:player}.sgrid .sd{grid-area:side;display:flex;flex-direction:column}.sgrid .ss{grid-area:stats;margin-top:10px}
+.song h2{font-size:clamp(26px,3.2vw,36px);line-height:1.1;margin:0;text-wrap:balance}
+.song .sby{color:var(--sub);font-size:15px;margin:6px 0 0}
+.song .player{border-radius:16px;border:2px solid var(--border)}
+.song .blurb{font-size:16px;line-height:1.6;margin:0 0 14px;max-width:62ch}
+.sdl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;font-size:14px;align-items:center;margin:4px 0 0}
+.sdl dt{color:var(--sub);font-size:13px}
+.sdl dd{margin:0;display:flex;gap:6px;flex-wrap:wrap}
+.sdl a.pill{text-decoration:none;color:var(--text)}
+.sdl a.pill:hover{border-color:var(--sub)}
+.ptable{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.ptable th{text-align:left;color:var(--sub);font-weight:700;font-size:12px;padding:6px 8px;border-bottom:2px solid var(--border)}
+.ptable td{padding:6px 8px;border-bottom:1px solid var(--border);vertical-align:middle}
+.ptable th:not(:first-child),.ptable td:not(:first-child){text-align:right}
+.ptable tfoot td{font-weight:700;border-bottom:0}
+.ptable .plat{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none}
+.ptable a.plat:hover{text-decoration:underline}
+.ptable .pi{display:inline-flex;width:30px;justify-content:center;line-height:0}
+.ptable .plat.off .pi{opacity:.35;filter:grayscale(1)}
+.ptable .plat.off.sh .pi{filter:grayscale(1) brightness(1.9)}
+.ptable .plat.off{color:var(--sub)}
+@media(max-width:820px){.sgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "player" "side" "stats"}.sgrid .sd .sdl{order:-1;margin:0 0 16px}}
