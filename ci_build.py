@@ -42,12 +42,15 @@ def main():
     # Instagram Reel views, pushed here each morning by the Mac (export_reel_views.py)
     rv = json.load(open(P / "reel_views.json", encoding="utf-8")) if (P / "reel_views.json").exists() else {}
     rl = json.load(open(P / "reel_likes.json", encoding="utf-8")) if (P / "reel_likes.json").exists() else {}
+    rk = json.load(open(P / "reel_links.json", encoding="utf-8")) if (P / "reel_links.json").exists() else {}
     for c in cat:
         c["regViews"] = views.get(c["regId"]) if c["regId"] else None
         c["shortViews"] = views.get(c["shortId"]) if c["shortId"] else None
         c["reelViews"] = rv.get(c["regId"] or "", rv.get(c["shortId"] or ""))
         c["regLikes"] = LIKES.get(c["regId"]) if c["regId"] else None
         c["shortLikes"] = LIKES.get(c["shortId"]) if c["shortId"] else None
+        c["igUrl"] = rk.get(c["regId"] or "", {}).get("ig", "")
+        c["fbUrl"] = rk.get(c["regId"] or "", {}).get("fb", "")
         c["reelLikes"] = rl.get(c["regId"] or "", rl.get(c["shortId"] or ""))
     cat.sort(key=lambda c: (c["regViews"] or 0), reverse=True)
     json.dump(cat, open(P / "catalog_tagged.json", "w", encoding="utf-8"), ensure_ascii=False)

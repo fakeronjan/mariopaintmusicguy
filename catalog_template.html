@@ -135,6 +135,13 @@ function sortFn(a,b){
   if(sort==="old")return (a.published||"").localeCompare(b.published||"");
   return a.song.localeCompare(b.song);
 }
+const ICON={short:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="4.5" y="1" width="15" height="22" rx="5.5" fill="#ff0033" transform="rotate(-20 12 12)"/><path d="M9.5 7.6v8.8l7-4.4z" fill="#fff"/></svg>',ig:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#igg)"/><rect x="6" y="6" width="12" height="12" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="#fff"/></svg>',fb:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1877f2"/><path d="M13.4 23v-8.1h2.6l.4-3h-3V10c0-.9.3-1.5 1.5-1.5h1.6V5.8c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.8v3h2.6V23z" fill="#fff"/></svg>'};
+const ILBL={short:"YouTube Short",ig:"Instagram Reel",fb:"Facebook Reel"};
+function links(c){  // 12/14/2026: YouTube (featured) + Short / Instagram / Facebook, grayed until posted
+  const u={short:c.shortId?`https://www.youtube.com/shorts/${c.shortId}`:"",ig:c.igUrl||"",fb:c.fbUrl||""};
+  return `<div class="links"><a class="yt" href="https://www.youtube.com/watch?v=${c.regId}" target="_blank" rel="noopener" title="Open on YouTube" aria-label="Open on YouTube"><svg viewBox="0 0 28 20" width="30" height="22" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#ff0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><span>&#8599;</span></a>`+
+    ["short","ig","fb"].map(k=>u[k]?`<a href="${u[k]}" target="_blank" rel="noopener" title="${ILBL[k]}" aria-label="${ILBL[k]}">${ICON[k]}</a>`:`<span class="off${k==="short"?" sh":""}" title="Not posted yet" aria-label="${ILBL[k]}, not posted yet">${ICON[k]}</span>`).join("")+`</div>`;
+}
 function card(c){
   const by=c.artist?`by ${c.artist}`:(c.source?`from ${c.source}`:"");
   const genrePills=c.genres.slice(0,3).map(g=>`<span class="pill">${g}</span>`).join("");
@@ -150,7 +157,7 @@ function card(c){
       <div class="cmeta">${c.decade?`<span class="pill">${c.decade}</span>`:""}${genrePills}</div>
       <div class="cdates">
         <div class="cdstack">${c.recorded?`<span>Recorded ${fmtD(c.recorded)}</span>`:""}${c.published?`<span>Published ${fmtD(c.published)}</span>`:""}</div>
-        <a href="https://www.youtube.com/watch?v=${c.regId}" target="_blank" rel="noopener">Open on YouTube &#8599;</a>
+        ${links(c)}
       </div>
     </div>
   </article>`;

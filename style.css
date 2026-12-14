@@ -133,6 +133,13 @@ select{background:var(--card);color:var(--text);border:2px solid var(--border);b
 .cdstack{display:flex;flex-direction:column;gap:2px;min-width:0}
 .cdates a{flex:none;font-size:12.5px;font-weight:700;text-decoration:none;color:var(--sub);border:2px solid var(--border);border-radius:9px;padding:5px 10px}
 .cdates a:hover{border-color:var(--sub)}
+.cdates .links{display:flex;align-items:center;gap:4px;flex:none}  /* 12/14/2026: card link icons */
+.cdates .links a,.cdates .links span{border:0;padding:4px;border-radius:8px;display:inline-flex;align-items:center;line-height:0}
+.cdates .links a.yt{gap:5px;line-height:1;border:2px solid var(--border);padding:4px 8px 4px 6px;margin-right:4px}
+.cdates .links a.yt:hover{border-color:var(--sub)}
+.cdates .links a:focus-visible{outline:2px solid var(--sub);outline-offset:1px}
+.cdates .links .off{opacity:.35;filter:grayscale(1);cursor:default}
+.cdates .links .off.sh{filter:grayscale(1) brightness(1.9)}  /* red Short goes too dark in gray otherwise */
 .pill{font-size:11px;padding:2px 9px;border-radius:999px;border:1.5px solid var(--border);color:var(--sub)}
 .pill.type{color:#1a1a2e;font-weight:700;border:0}
 
