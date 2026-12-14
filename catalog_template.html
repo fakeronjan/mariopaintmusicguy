@@ -164,7 +164,7 @@ function card(c){
       <a class="ctitle one nc-${SONGCOLOR[c.regId]}" href="songs/${c.slug}.html" title="${esc(c.song)}">${esc(name)}</a>
       <div class="cby one"${by?` title="${esc(by)}"`:""}>${esc(by)}</div>
       <div class="cdates">
-        <div class="cdstack">${c.recorded?`<span>Recorded ${fmtD(c.recorded)}</span>`:""}${c.published?`<span>Published ${fmtD(c.published)}</span>`:""}</div>
+        <div class="cdstack">${c.published?`<span>Published ${fmtD(c.published)}</span>`:""}</div>
         ${links(c)}
       </div>
     </div>

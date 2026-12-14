@@ -101,10 +101,16 @@ def page(c, color, header, theme, version):
     urls = {"yt": f"https://www.youtube.com/watch?v={rid}",
             "short": f"https://www.youtube.com/shorts/{c['shortId']}" if c.get("shortId") else "",
             "ig": c.get("igUrl") or "", "fb": c.get("fbUrl") or ""}
-    rows = [("yt", "YouTube video", c.get("regViews"), c.get("regLikes")),
-            ("short", "YouTube Short", c.get("shortViews") if urls["short"] else None, c.get("shortLikes") if urls["short"] else None),
-            ("ig", "Instagram Reel", c.get("igViews") if urls["ig"] else None, c.get("igLikes") if urls["ig"] else None),
-            ("fb", "Facebook Reel", c.get("fbViews") if urls["fb"] else None, c.get("fbLikes") if urls["fb"] else None)]
+    pub = lambda k: (c.get("published"), False) if k == "yt" else (c.get(k + "Date"), bool(c.get(k + "Sched")))
+    rows = [("yt", "YouTube video"), ("short", "YouTube Short"), ("ig", "Instagram Reel"), ("fb", "Facebook Reel")]
+
+    def when(k):
+        d, sched = pub(k)
+        if urls[k] and k != "yt":
+            sched = False
+        if not d:
+            return "-"
+        return f'<span class="sched">Scheduled {fmt_d(d)}</span>' if sched else fmt_d(d)
 
     def plat(k, label):
         icon = YT if k == "yt" else ICON[k]
@@ -115,7 +121,7 @@ def page(c, color, header, theme, version):
         sh = " sh" if k == "short" else ""
         return f'<span class="plat off{sh}" title="Not posted yet"><span class="pi">{icon}</span>{label}</span>'
 
-    trs = "".join(f"<tr><td>{plat(k, lab)}</td><td>{num(v)}</td><td>{num(l)}</td></tr>" for k, lab, v, l in rows)
+    trs = "".join(f"<tr><td>{plat(k, lab)}</td><td>{when(k)}</td></tr>" for k, lab in rows)
     a, s = c.get("artist") or "", c.get("source") or ""
     by = " &middot; ".join(e(x) for x in [a, s if s.lower() != a.lower() else ""] if x)
     details = [("Recorded", e(fmt_d(c.get("recorded")))), ("Published", e(fmt_d(c.get("published"))))]
@@ -166,7 +172,7 @@ def page(c, color, header, theme, version):
  <div class="st"><h2 class="nc-{color}">{e(c.get("name") or title)}</h2>{f'<p class="sby">{by}</p>' if by else ""}</div>
  <div class="pl"><div class="thumb player" data-id="{rid}"><img src="{img}" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/{rid}/hqdefault.jpg'" alt=""><span class="views">&#9654; {tv:,} &middot; &#9829; {tl:,}</span><div class="play"><span>&#9654;</span></div></div></div>
  <div class="sd">{blurb_html(c.get("blurb"))}<dl class="sdl">{dl}</dl></div>
- <div class="ss"><table class="ptable"><thead><tr><th>Platform</th><th>Views</th><th>Likes</th></tr></thead><tbody>{trs}</tbody><tfoot><tr><td>Total</td><td>{tv:,}</td><td>{tl:,}</td></tr></tfoot></table></div>
+ <div class="ss"><table class="ptable"><thead><tr><th>Platform</th><th>Published</th></tr></thead><tbody>{trs}</tbody><tfoot><tr><td>Total</td><td>&#9654; {tv:,} &middot; &#9829; {tl:,}</td></tr></tfoot></table></div>
 </div>
 </main>
 <footer>&copy; Mario Paint Music Guy &middot; <a href="https://www.youtube.com/@MarioPaintMusicGuy" target="_blank" rel="noopener">YouTube</a></footer>

@@ -232,4 +232,5 @@ footer{border-top:2px solid var(--border);padding:20px 0 34px;color:var(--sub);f
 .ptable .plat.off .pi{opacity:.35;filter:grayscale(1)}
 .ptable .plat.off.sh .pi{filter:grayscale(1) brightness(1.9)}
 .ptable .plat.off{color:var(--sub)}
+.ptable .sched{color:var(--sub)}
 @media(max-width:820px){.sgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "player" "side" "stats"}.sgrid .sd .sdl{order:-1;margin:0 0 16px}}

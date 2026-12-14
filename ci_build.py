@@ -56,7 +56,7 @@ def main():
         c["shortLikes"] = LIKES.get(c["shortId"]) if c["shortId"] else None
         c["igUrl"] = rk.get(c["regId"] or "", {}).get("ig", "")
         c["fbUrl"] = rk.get(c["regId"] or "", {}).get("fb", "")
-        for f in ("igViews", "igLikes", "fbViews", "fbLikes"):
+        for f in ("shortDate", "shortSched", "igDate", "igSched", "fbDate", "fbSched"):
             c[f] = rk.get(c["regId"] or "", {}).get(f)
         if c["regId"] in BLURB:
             c["blurb"] = BLURB[c["regId"]]
