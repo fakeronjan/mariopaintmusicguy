@@ -18,6 +18,9 @@ if not KEY:
     sys.exit("YOUTUBE_API_KEY not set")
 
 
+LIKES = {}   # YouTube like counts, filled by fetch_views from the same statistics call
+
+
 def fetch_views(ids):
     ids = [i for i in dict.fromkeys(ids) if i]
     out = {}
@@ -29,6 +32,7 @@ def fetch_views(ids):
         for it in data.get("items", []):
             s = it.get("statistics", {})
             out[it["id"]] = int(s["viewCount"]) if "viewCount" in s else 0
+            LIKES[it["id"]] = int(s["likeCount"]) if "likeCount" in s else None   # 12/14/2026
     return out
 
 
@@ -37,10 +41,14 @@ def main():
     views = fetch_views([c["regId"] for c in cat] + [c["shortId"] for c in cat])
     # Instagram Reel views, pushed here each morning by the Mac (export_reel_views.py)
     rv = json.load(open(P / "reel_views.json", encoding="utf-8")) if (P / "reel_views.json").exists() else {}
+    rl = json.load(open(P / "reel_likes.json", encoding="utf-8")) if (P / "reel_likes.json").exists() else {}
     for c in cat:
         c["regViews"] = views.get(c["regId"]) if c["regId"] else None
         c["shortViews"] = views.get(c["shortId"]) if c["shortId"] else None
         c["reelViews"] = rv.get(c["regId"] or "", rv.get(c["shortId"] or ""))
+        c["regLikes"] = LIKES.get(c["regId"]) if c["regId"] else None
+        c["shortLikes"] = LIKES.get(c["shortId"]) if c["shortId"] else None
+        c["reelLikes"] = rl.get(c["regId"] or "", rl.get(c["shortId"] or ""))
     cat.sort(key=lambda c: (c["regViews"] or 0), reverse=True)
     json.dump(cat, open(P / "catalog_tagged.json", "w", encoding="utf-8"), ensure_ascii=False)
     tpl = (P / "catalog_template.html").read_text(encoding="utf-8")
