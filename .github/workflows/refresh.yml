@@ -5,7 +5,7 @@ on:
     - cron: "0 12 * * *"   # 12:00 UTC ~ 8am ET (GitHub cron is UTC, no DST)
   workflow_dispatch: {}     # allow manual runs
   push:
-    paths: ["reel_views.json", "reel_likes.json"]   # the Mac pushes fresh Reel views + likes each morning
+    paths: ["reel_views.json", "reel_likes.json", "reel_links.json"]   # the Mac pushes fresh Reel views, likes, and links each morning
 
 permissions:
   contents: write
