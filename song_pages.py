@@ -71,10 +71,12 @@ def original_embeds(c):
         t, by = original_text(o)
         lbl = OLABEL.get(o.get("src"), "YouTube")
         oby = f'<span class="oby">{by}</span>' if by else ""
+        sp = (f'<a class="osrc" href="{e(o["spotify"])}" target="_blank" rel="noopener"><span class="oi">{OICON["sp"]}</span>Spotify &#8599;</a>'
+              if str(o.get("spotify", "")).startswith("https://open.spotify.com/") else "")
         cards.append(f'<div class="ocard"><div class="thumb oplay" data-id="{vid}"><img src="https://i.ytimg.com/vi/{vid}/mqdefault.jpg" alt="" loading="lazy">'
                      f'<div class="play"><span>&#9654;</span></div></div>'
                      f'<div class="ometa"><span class="otitle">{t}</span>{oby}'
-                     f'<a class="osrc" href="{e(o["url"])}" target="_blank" rel="noopener">{lbl} &#8599;</a></div></div>')
+                     f'<span class="olinks"><a class="osrc" href="{e(o["url"])}" target="_blank" rel="noopener"><span class="oi">{OICON.get(o.get("src"), OICON["ytv"])}</span>{lbl} &#8599;</a>{sp}</span></div></div>')
     if not cards:
         return ""
     return "".join(cards)
