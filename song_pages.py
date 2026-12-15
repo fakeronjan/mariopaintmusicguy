@@ -30,7 +30,67 @@ ICON = {
     "fb": '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1877f2"/><path d="M13.4 23v-8.1h2.6l.4-3h-3V10c0-.9.3-1.5 1.5-1.5h1.6V5.8c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.8v3h2.6V23z" fill="#fff"/></svg>',
 }
 
+# 12/14/2026: icons for the "Original" line (originals.json picks)
+OICON = {
+    "ytm": '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#ff0000"/><circle cx="12" cy="12" r="6.2" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M10.2 9v6l5-3z" fill="#fff"/></svg>',
+    "ytv": '<svg viewBox="0 0 28 20" width="22" height="16" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#ff0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>',
+    "nm": '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#e60012"/><path d="M15.5 5.5v9.2a2.6 2.6 0 1 1-1.4-2.3V8.2l-4.6 1.2v6.8a2.6 2.6 0 1 1-1.4-2.3V7.6z" fill="#fff"/></svg>',
+    "sp": '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1db954"/><path d="M6.5 9.3c3.8-1.1 8-.8 11.2 1M7.2 12.4c3.1-.9 6.5-.6 9.2.9M7.9 15.3c2.5-.7 5.1-.5 7.2.7" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>',
+}
+OLABEL = {"ytm": "YouTube Music", "ytv": "YouTube", "nm": "Nintendo Music", "sp": "Spotify"}
+
 e = lambda s: html.escape(str(s or ""), quote=True)
+
+
+def clean_title(t):
+    t = re.sub(r"\s*[\(\[](feat\.?|ft\.?|from|with)\b[^\)\]]*[\)\]]", "", t or "", flags=re.I)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+ORIG_STYLE = "compact"   # "compact" (small thumb + text, expands on play) or "full" (column-wide player)
+
+
+def yt_id(o):
+    m = re.search(r"(?:v=|youtu\.be/)([\w-]{11})", o.get("url") or "")
+    return m.group(1) if m and o.get("embed", True) and o.get("src") in ("ytm", "ytv") else ""
+
+
+def original_text(o):
+    src = o.get("src") or "ytv"
+    by = ", ".join((o.get("by") or "").split(", ")[:2]) if src in ("ytm", "sp") else (o.get("game") or "")
+    return e(clean_title(o.get("title"))), e(by)
+
+
+def original_embeds(c):
+    """12/14/2026: small click-to-play YouTube embeds for originals that allow embedding."""
+    cards = []
+    for o in c.get("originals") or []:
+        vid = yt_id(o)
+        if not vid:
+            continue
+        t, by = original_text(o)
+        lbl = OLABEL.get(o.get("src"), "YouTube")
+        oby = f'<span class="oby">{by}</span>' if by else ""
+        cards.append(f'<div class="ocard"><div class="thumb oplay" data-id="{vid}"><img src="https://i.ytimg.com/vi/{vid}/mqdefault.jpg" alt="" loading="lazy">'
+                     f'<div class="play"><span>&#9654;</span></div></div>'
+                     f'<div class="ometa"><span class="otitle">{t}</span>{oby}'
+                     f'<a class="osrc" href="{e(o["url"])}" target="_blank" rel="noopener">{lbl} &#8599;</a></div></div>')
+    if not cards:
+        return ""
+    return "".join(cards)
+
+
+def original_links(c):
+    out = []
+    for o in c.get("originals") or []:
+        if not str(o.get("url", "")).startswith("https://") or yt_id(o):
+            continue
+        src = o.get("src") or "ytv"
+        by = ", ".join((o.get("by") or "").split(", ")[:2]) if src in ("ytm", "sp") else (o.get("game") or "")
+        text = e(clean_title(o.get("title"))) + (f'<span class="ob">{e(by)}</span>' if by else "")
+        out.append(f'<a class="orig" href="{e(o["url"])}" target="_blank" rel="noopener" title="{OLABEL.get(src, "Open")}">'
+                   f'<span class="oi">{OICON.get(src, OICON["ytv"])}</span><span class="ot">{text}<span class="oa">&#8599;</span></span></a>')
+    return "".join(out)
 
 
 def slugify(s: str) -> str:
@@ -133,7 +193,12 @@ def page(c, color, header, theme, version):
         details.append(("Collection", "".join(tag_link("collection", x) for x in c["collections"])))
     if c.get("franchises"):
         details.append(("Franchise / Artist", "".join(tag_link("franchise", x) for x in c["franchises"])))
-    dl = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in details if v)
+    orig = original_embeds(c) + original_links(c)
+    if orig:
+        details.append(("Original", orig))
+    cls = lambda k: ' class="odt"' if k == "Original" else ""
+    dcls = lambda k: ' class="odd"' if k == "Original" else ""
+    dl = "".join(f"<dt{cls(k)}>{k}</dt><dd{dcls(k)}>{v}</dd>" for k, v in details if v)
     desc = re.sub(r"\s+", " ", c.get("blurb") or "").strip()
     desc = desc if len(desc) <= 200 else desc[:197].rsplit(" ", 1)[0] + "..."
     title = c.get("song") or c.get("name") or rid
@@ -178,6 +243,7 @@ def page(c, color, header, theme, version):
 <footer>&copy; Mario Paint Music Guy &middot; <a href="https://www.youtube.com/@MarioPaintMusicGuy" target="_blank" rel="noopener">YouTube</a></footer>
 <script>
 document.querySelectorAll(".thumb").forEach(t=>t.onclick=()=>{{
+  t.closest(".ocard")?.classList.add("open");
   t.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${{t.dataset.id}}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
 }});
 </script>

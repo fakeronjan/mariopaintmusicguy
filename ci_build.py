@@ -48,6 +48,7 @@ def main():
     rv = json.load(open(P / "reel_views.json", encoding="utf-8")) if (P / "reel_views.json").exists() else {}
     rl = json.load(open(P / "reel_likes.json", encoding="utf-8")) if (P / "reel_likes.json").exists() else {}
     rk = json.load(open(P / "reel_links.json", encoding="utf-8")) if (P / "reel_links.json").exists() else {}
+    og = json.load(open(P / "originals.json", encoding="utf-8")) if (P / "originals.json").exists() else {}   # 12/14/2026
     for c in cat:
         c["regViews"] = views.get(c["regId"]) if c["regId"] else None
         c["shortViews"] = views.get(c["shortId"]) if c["shortId"] else None
@@ -56,6 +57,7 @@ def main():
         c["shortLikes"] = LIKES.get(c["shortId"]) if c["shortId"] else None
         c["igUrl"] = rk.get(c["regId"] or "", {}).get("ig", "")
         c["fbUrl"] = rk.get(c["regId"] or "", {}).get("fb", "")
+        c["originals"] = og.get(c["regId"] or "", c.get("originals") or [])
         for f in ("shortDate", "shortSched", "igDate", "igSched", "fbDate", "fbSched"):
             c[f] = rk.get(c["regId"] or "", {}).get(f)
         if c["regId"] in BLURB:
