@@ -147,7 +147,7 @@ const ILBL={short:"YouTube Short",ig:"Instagram Reel",fb:"Facebook Reel"};
 function links(c){  // 12/14/2026: YouTube (featured) + Short / Instagram / Facebook, grayed until posted
   const u={short:c.shortId?`https://www.youtube.com/shorts/${c.shortId}`:"",ig:c.igUrl||"",fb:c.fbUrl||""};
   return `<div class="links"><a class="yt" href="https://www.youtube.com/watch?v=${c.regId}" target="_blank" rel="noopener" title="Open on YouTube" aria-label="Open on YouTube"><svg viewBox="0 0 28 20" width="30" height="22" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#ff0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><span>&#8599;</span></a>`+
-    ["short","ig","fb"].map(k=>u[k]?`<a href="${u[k]}" target="_blank" rel="noopener" title="${ILBL[k]}" aria-label="${ILBL[k]}">${ICON[k]}</a>`:`<span class="off${k==="short"?" sh":""}" title="Not posted yet" aria-label="${ILBL[k]}, not posted yet">${ICON[k]}</span>`).join("")+`</div>`;
+    /* 12/18/2026: "fb" hidden while FB posting is paused */["short","ig"].map(k=>u[k]?`<a href="${u[k]}" target="_blank" rel="noopener" title="${ILBL[k]}" aria-label="${ILBL[k]}">${ICON[k]}</a>`:`<span class="off${k==="short"?" sh":""}" title="Not posted yet" aria-label="${ILBL[k]}, not posted yet">${ICON[k]}</span>`).join("")+`</div>`;
 }
 const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 function card(c){

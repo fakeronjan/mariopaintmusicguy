@@ -165,6 +165,7 @@ def page(c, color, header, theme, version):
             "ig": c.get("igUrl") or "", "fb": c.get("fbUrl") or ""}
     pub = lambda k: (c.get("published"), False) if k == "yt" else (c.get(k + "Date"), bool(c.get(k + "Sched")))
     rows = [("yt", "YouTube video"), ("short", "YouTube Short"), ("ig", "Instagram Reel"), ("fb", "Facebook Reel")]
+    rows = rows[:3]   # 12/18/2026: Facebook row hidden while FB posting is paused; delete this line to bring it back
 
     def when(k):
         d, sched = pub(k)
