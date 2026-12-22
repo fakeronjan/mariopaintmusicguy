@@ -254,7 +254,7 @@
  },
  "ImjgXmBL27w": {
   "shortDate": "2026-12-22",
-  "shortSched": true,
+  "shortSched": false,
   "igDate": "2027-04-24",
   "igSched": true
  },
@@ -587,9 +587,7 @@
  },
  "bncDzcIEq9Q": {
   "shortDate": "2026-10-23",
-  "shortSched": false,
-  "igDate": "2026-12-21",
-  "igSched": true
+  "shortSched": false
  },
  "cg8Wyrq36sI": {
   "shortDate": "2027-04-27",
