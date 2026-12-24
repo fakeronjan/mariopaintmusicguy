@@ -297,7 +297,7 @@
  },
  "LZkT5AcTcLg": {
   "ig": "https://www.instagram.com/reel/DhAq6zHBP3k/",
-  "igViews": 1113,
+  "igViews": 1114,
   "igLikes": 20,
   "shortDate": "2026-10-30",
   "shortSched": false,
@@ -318,7 +318,7 @@
  },
  "M8LcDn4JFUI": {
   "ig": "https://www.instagram.com/reel/DhK9fJ2qi3g/",
-  "igViews": 315,
+  "igViews": 317,
   "igLikes": 3,
   "shortDate": "2026-12-15",
   "shortSched": false,
@@ -333,8 +333,8 @@
  },
  "N6iZy4ZbN-g": {
   "ig": "https://www.instagram.com/reel/DhSr3IRucD3/",
-  "igViews": 0,
-  "igLikes": 0,
+  "igViews": 264,
+  "igLikes": 3,
   "shortDate": "2026-09-13",
   "shortSched": false,
   "igDate": "2026-12-23",
@@ -480,7 +480,7 @@
  },
  "WDuNkzxXZJU": {
   "ig": "https://www.instagram.com/reel/DhFz6r4ghgd/",
-  "igViews": 1221,
+  "igViews": 1222,
   "igLikes": 26,
   "shortDate": "2026-07-10",
   "shortSched": false,
@@ -573,7 +573,7 @@
  },
  "a2CiicVmY1s": {
   "ig": "https://www.instagram.com/reel/DhDPJBGTkT_/",
-  "igViews": 1176,
+  "igViews": 1177,
   "igLikes": 42,
   "shortDate": "2026-08-12",
   "shortSched": false,
@@ -609,10 +609,13 @@
   "igSched": true
  },
  "eLV18SiWft4": {
+  "ig": "https://www.instagram.com/reel/DhVQpeIAjKY/",
+  "igViews": 0,
+  "igLikes": 0,
   "shortDate": "2026-12-25",
   "shortSched": true,
   "igDate": "2026-12-24",
-  "igSched": true
+  "igSched": false
  },
  "eXWq4ltqSMk": {
   "shortDate": "2027-03-19",
@@ -796,7 +799,7 @@
  },
  "rTBD70mvZKc": {
   "ig": "https://www.instagram.com/reel/DhIYuNOhR6Q/",
-  "igViews": 1214,
+  "igViews": 1215,
   "igLikes": 51,
   "shortDate": "2026-11-04",
   "shortSched": false,
