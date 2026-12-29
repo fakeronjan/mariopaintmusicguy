@@ -75,10 +75,13 @@
   "igSched": true
  },
  "3yrPUi-ESMI": {
+  "ig": "https://www.instagram.com/reel/DhiKiK3z2l6/",
+  "igViews": 0,
+  "igLikes": 0,
   "shortDate": "2027-01-29",
   "shortSched": true,
   "igDate": "2026-12-29",
-  "igSched": true
+  "igSched": false
  },
  "4ZWilVUmlLQ": {
   "ig": "https://www.instagram.com/reel/Dg7gtGTp89r/",
@@ -318,7 +321,7 @@
  },
  "M8LcDn4JFUI": {
   "ig": "https://www.instagram.com/reel/DhK9fJ2qi3g/",
-  "igViews": 320,
+  "igViews": 321,
   "igLikes": 3,
   "shortDate": "2026-12-15",
   "shortSched": false,
@@ -333,7 +336,7 @@
  },
  "N6iZy4ZbN-g": {
   "ig": "https://www.instagram.com/reel/DhSr3IRucD3/",
-  "igViews": 276,
+  "igViews": 277,
   "igLikes": 3,
   "shortDate": "2026-09-13",
   "shortSched": false,
@@ -408,7 +411,7 @@
  },
  "SAO2F1JXAGc": {
   "ig": "https://www.instagram.com/reel/Dhc_F3mhYL6/",
-  "igViews": 841,
+  "igViews": 843,
   "igLikes": 10,
   "shortDate": "2026-08-17",
   "shortSched": false,
@@ -417,7 +420,7 @@
  },
  "SF5gaCYobFs": {
   "ig": "https://www.instagram.com/reel/DhabDqcB_Z4/",
-  "igViews": 250,
+  "igViews": 251,
   "igLikes": 1,
   "shortDate": "2026-09-25",
   "shortSched": false,
@@ -486,7 +489,7 @@
  },
  "WDuNkzxXZJU": {
   "ig": "https://www.instagram.com/reel/DhFz6r4ghgd/",
-  "igViews": 1226,
+  "igViews": 1227,
   "igLikes": 26,
   "shortDate": "2026-07-10",
   "shortSched": false,
@@ -522,7 +525,7 @@
  },
  "YKiaRZpxS78": {
   "ig": "https://www.instagram.com/reel/DhX2zXMBzDb/",
-  "igViews": 1347,
+  "igViews": 1349,
   "igLikes": 35,
   "shortDate": "2027-06-01",
   "shortSched": true,
@@ -619,7 +622,7 @@
  },
  "eLV18SiWft4": {
   "ig": "https://www.instagram.com/reel/DhVQpeIAjKY/",
-  "igViews": 136,
+  "igViews": 137,
   "igLikes": 1,
   "shortDate": "2026-12-25",
   "shortSched": false,
@@ -736,8 +739,8 @@
  },
  "mp9MLnj21YY": {
   "ig": "https://www.instagram.com/reel/Dhfk82-h0ue/",
-  "igViews": 0,
-  "igLikes": 0,
+  "igViews": 457,
+  "igLikes": 8,
   "shortDate": "2027-03-05",
   "shortSched": true,
   "igDate": "2026-12-28",
@@ -763,7 +766,7 @@
  },
  "o1c53eg81d4": {
   "shortDate": "2026-12-29",
-  "shortSched": true,
+  "shortSched": false,
   "igDate": "2027-03-17",
   "igSched": true
  },
@@ -811,7 +814,7 @@
  },
  "rTBD70mvZKc": {
   "ig": "https://www.instagram.com/reel/DhIYuNOhR6Q/",
-  "igViews": 1220,
+  "igViews": 1221,
   "igLikes": 52,
   "shortDate": "2026-11-04",
   "shortSched": false,
